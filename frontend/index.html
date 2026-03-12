@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тревел бот поддержки - Чат-бот для путешествий | Помощь в поездках</title>
+    <link rel="stylesheet" href="/static/styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <h1>✈️ Тревел бот поддержки - TravelBot</h1>
+            </div>
+            <!-- <div class="auth-buttons">
+                <button id="loginBtn" class="btn btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+                <button id="registerBtn" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Регистрация
+                </button>
+            </div> -->
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-history"></i> История чатов</h3>
+                    <button id="newChatBtn" class="btn btn-small">
+                        <i class="fas fa-plus"></i> Новый чат
+                    </button>
+                </div>
+                <div class="sessions-list" id="sessionsList">
+                    <div class="session-item active">
+                        <i class="fas fa-comment"></i>
+                        <span>Сегодняшний разговор</span>
+                        <span class="session-time">14:30</span>
+                    </div>
+                </div>
+                <div class="sidebar-footer">
+                    <button id="clearHistoryBtn" class="btn btn-danger btn-small">
+                        <i class="fas fa-trash"></i> Очистить историю
+                    </button>
+                </div>
+            </aside>
+
+            <section class="chat-section">
+                <div class="chat-header">
+                    <h2><i class="fas fa-map-marked-alt"></i> Чат с тревел-помощником</h2>
+                    <div class="chat-info">
+                        <span id="botStatus" class="status online">
+                            <i class="fas fa-circle"></i> Бот онлайн
+                        </span>
+                    </div>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-map-signs"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-sender">TravelBot - Помощник в путешествиях</div>
+                                <div class="message-text">
+                                    Привет! Я бот-помощник для путешественников. Чем могу помочь? Вы можете спросить о:
+                                    <ul>
+                                        <li>Популярных направлениях и достопримечательностях</li>
+                                        <li>Советах по бронированию отелей</li>
+                                        <li>Транспорте и трансферах</li>
+                                        <li>Погоде в разных странах</li>
+                                        <li>Визах и документах</li>
+                                        <li>Местной кухне и традициях</li>
+                                    </ul>
+                                </div>
+                                <div class="message-time">14:30</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="typing-indicator" id="typingIndicator">
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="typing-text">Бот печатает...</span>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea
+                            id="messageInput"
+                            placeholder="Введите ваше сообщение... (Enter для отправки, Shift+Enter для новой строки)"
+                            rows="1"></textarea>
+                        <div class="input-buttons">
+                            <button id="sendButton" class="btn btn-primary btn-send">
+                                <i class="fas fa-paper-plane"></i> Отправить
+                            </button>
+                            <button id="clearChatBtn" class="btn btn-danger">
+                                <i class="fas fa-broom"></i> Очистить
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-hint">
+                        <i class="fas fa-info-circle"></i>
+                        Попробуйте: "Куда поехать в Европу?", "Советы по отелям в Турции", "Какая погода на Мальдивах?", "Нужна ли виза в Таиланд?"
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Тревел бот поддержки. Итоговый проект по Frontend-разработке и Разработке программных модулей</p>
+            <div class="footer-links">
+                <a href="#" id="apiDocsBtn"><i class="fas fa-book"></i> Документация API</a>
+                <a href="#" id="githubBtn"><i class="fab fa-github"></i> Исходный код</a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3><i class="fas fa-user"></i> Авторизация</h3>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+            <p class="modal-switch">Нет аккаунта? <a href="#" id="switchToRegister">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3><i class="fas fa-user-plus"></i> Регистрация</h3>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername">Имя пользователя:</label>
+                    <input type="text" id="regUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email:</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль:</label>
+                    <input type="password" id="regPassword" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/static/scripts/app.js"></script>
+</body>
+</html>
